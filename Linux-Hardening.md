@@ -1,0 +1,105 @@
+![Micro-Colocation.com](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Banner1.png)
+
+<br>
+
+## [Debian] Linux Hardening: 5 Basic Rules
+
+
+Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly.<br>
+The following steps should be the bare MINIMUM to protect your system!
+
+
+<br>
+
+
+#### 1. Choose a suitable Linux distribution:
+
+It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI. So in most cases you can install the *lite* instead of the *full* distribution variant.
+
+
+![Raspberry Pi OS Image Selection](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Installer1.png)
+
+
+#### 2. After Installation, make sure the system is up to date:
+
+```txt
+$ sudo apt update
+...
+$ sudo apt upgrade
+...
+$ sudo reboot        # optional if necessary
+```
+
+
+#### 3. Set strong passwords for all users, especially for root:
+
+```txt
+$ sudo passwd pi
+...
+$ sudo passwd root
+...
+```
+
+
+#### 4. Check your sshd configuration, especially for password/pubkey and root access:
+
+```txt
+$ sudo sshd -T
+...
+PasswordAuthentication no             # disable password authentication
+#PasswordAuthentication yes           # or enable password authentication
+...
+PubkeyAuthentication yes              # enable pubkey authentication
+#PubkeyAuthentication no              # or disable pubkey authentication
+...
+PermitRootLogin no                    # disable root login
+#PermitRootLogin prohibit-password    # or allow pubkey for root login
+#PermitRootLogin yes                  # or allow password and pubkey for root login
+...
+```
+
+These are the basics, reading the [manpage](https://man.openbsd.org/sshd_config) and optimizing /etc/ssh/sshd_config is always a good idea. To activate the new settings run:
+
+```txt
+$ sudo sshd -t && echo ok || echo error   # check config: should print "ok"
+$ sudo systemctl restart ssh              # restart sshd
+```
+
+
+
+#### 5.  Avoid unnecessary/unprotected (network) services:
+
+```txt
+$ systemctl list-unit-files --state=enabled   # list enabled services
+...
+$ ps axjf                                     # list current processes as tree (to check dependencies)
+...
+$ netstat -6 -lpntu                           # show listening IPv6 TCP/UDP services
+... 
+$ netstat -4 -lpntu                           # show listening IPv6 TCP/UDP services
+...
+```
+
+Taking dependencies into account, stop all unnecessary processes. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services.
+
+Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
+
+
+```txt
+$ sudo systemctl stop dhcpcd             # stop service (dhcpcd is e.g. used by raspberry-pi-os)
+$ systemctl status dhcpcd
+  ...
+  Active: inactive (dead)                # service is stopped       
+  ...
+$ sudo systemctl disable dhcpcd          # disable service
+$ systemctl is-enabled dhcpcd            # service will not start after system reboot
+```
+
+For example, if you plan a [Micro Colocation](https://micro-colocation.com) file server that communicates exclusively via rsync over SSH, then sshd should be the only listening service:
+
+```txt
+$ sudo netstat -lpntu
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp6       0      0 :::22                   :::*                    LISTEN      948/sshd: /usr/sbin
+```
