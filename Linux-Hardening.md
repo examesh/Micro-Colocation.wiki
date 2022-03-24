@@ -2,11 +2,10 @@
 
 <br>
 
-## [Debian] Linux Hardening: 5 Basic Rules
+## Linux Hardening: 5 Basic Rules
 
 
-Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly.<br>
-The following steps should be the bare MINIMUM to protect your system!
+Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) Linux and should be the bare **MINIMUM** to protect your system!
 
 
 <br>
@@ -80,9 +79,7 @@ $ netstat -4 -lpntu                           # show listening IPv6 TCP/UDP serv
 ...
 ```
 
-Taking dependencies into account, stop all unnecessary processes. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services.
-
-Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
+Taking dependencies into account, stop all unnecessary processes. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
 
 
 ```txt
