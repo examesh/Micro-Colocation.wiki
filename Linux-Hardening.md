@@ -1,4 +1,4 @@
-![Micro-Colocation.com](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Banner1.png)
+![https://micro-colocation.com](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Logo3.png)
 
 <br>
 
