@@ -12,7 +12,7 @@ The following steps should be the bare MINIMUM to protect your system!
 <br>
 
 
-#### 1. Choose a suitable Linux distribution:
+**1. Choose a suitable Linux distribution:**
 
 It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI. So in most cases you can install the *lite* instead of the *full* distribution variant.
 
@@ -20,7 +20,7 @@ It should only contain the packages that are really needed, less is more! For ex
 ![Raspberry Pi OS Image Selection](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Installer1.png)
 
 
-#### 2. After Installation, make sure the system is up to date:
+**2. After Installation, make sure the system is up to date:**
 
 ```txt
 $ sudo apt update
@@ -31,7 +31,7 @@ $ sudo reboot        # optional if necessary
 ```
 
 
-#### 3. Set strong passwords for all users, especially for root:
+**3. Set strong passwords for all users, especially for root:**
 
 ```txt
 $ sudo passwd pi
@@ -41,7 +41,7 @@ $ sudo passwd root
 ```
 
 
-#### 4. Check your sshd configuration, especially for password/pubkey and root access:
+**4. Check your sshd configuration, especially for password/pubkey and root access:**
 
 ```txt
 $ sudo sshd -T
@@ -67,7 +67,7 @@ $ sudo systemctl restart ssh              # restart sshd
 
 
 
-#### 5.  Avoid unnecessary/unprotected (network) services:
+**5.  Avoid unnecessary/unprotected (network) services:**
 
 ```txt
 $ systemctl list-unit-files --state=enabled   # list enabled services
