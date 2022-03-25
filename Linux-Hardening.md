@@ -5,7 +5,7 @@
 ## Linux Hardening: 5 Basic Rules
 
 
-Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) Linux and should be the bare **MINIMUM** to protect your system!
+Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) and should be the bare **MINIMUM** to protect your system!
 
 
 <br>
@@ -13,7 +13,7 @@ Because your [green Micro Colocation](https://micro-colocation.com) is part of t
 
 **1. Choose a suitable Linux distribution:**
 
-It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI. So in most cases you can install the *lite* instead of the *full* distribution variant.
+It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI. So in most cases you can install the [*Lite* instead of the *Desktop/Full*](https://www.raspberrypi.com/software/operating-systems/) distribution variant.
 
 
 ![Raspberry Pi OS Image Selection](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Installer1.png)
