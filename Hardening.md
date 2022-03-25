@@ -90,6 +90,7 @@ $ systemctl status dhcpcd
   ...
 $ sudo systemctl disable dhcpcd          # disable service
 $ systemctl is-enabled dhcpcd            # service will not start after system reboot
+disabled
 ```
 
 For example, if you plan a [Micro Colocation](https://micro-colocation.com) file server that communicates exclusively via rsync over SSH, then sshd should be the only listening service:
