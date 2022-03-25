@@ -5,7 +5,7 @@
 ## Linux Hardening: 5 Basic Rules
 
 
-Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) and should be the bare **MINIMUM** to protect your system!
+Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) and should be the **MINIMUM** to protect your system!
 
 
 <br>
@@ -95,7 +95,7 @@ $ systemctl is-enabled dhcpcd            # service will not start after system r
 For example, if you plan a [Micro Colocation](https://micro-colocation.com) file server that communicates exclusively via rsync over SSH, then sshd should be the only listening service:
 
 ```txt
-$ sudo netstat -lpntu
+$ sudo netstat -lpntu          # show listening TCP/UDP services
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
 tcp6       0      0 :::22                   :::*                    LISTEN      948/sshd: /usr/sbin
