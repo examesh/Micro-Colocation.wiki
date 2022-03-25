@@ -86,7 +86,7 @@ Taking dependencies into account, stop all unnecessary processes. Security relev
 $ sudo systemctl stop dhcpcd             # stop service (dhcpcd is e.g. used by raspberry-pi-os)
 $ systemctl status dhcpcd
 ...
-Active: inactive (dead)                # service is stopped       
+Active: inactive (dead)                  # service is stopped       
 ...
 $ sudo systemctl disable dhcpcd          # disable service
 $ systemctl is-enabled dhcpcd            # service will not start after system reboot
