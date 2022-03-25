@@ -6,7 +6,7 @@ The network of our [green Micro Colocation](https://micro-colocation.com) is bas
 
 <br>
 
-## Static IPv6 configuration
+## Static IPv6 Configuration
 
 We want to use a static IP configuration, so you must first disable a perhaps running but unneeded [dhcpcd](https://www.raspberrypi.com/documentation/computers/configuration.html#the-dhcp-daemon) service:
 
