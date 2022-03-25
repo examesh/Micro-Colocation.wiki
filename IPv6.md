@@ -109,3 +109,9 @@ pi$ sudo nano /etc/systemd/timesyncd.conf     # open the editor and adjust the f
 NTP=2001:db8:abcd::1          
 ...
 ```
+
+<br>
+
+## Hardening
+
+Because your [Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. So please take a look at our [[Linux Hardening|Hardening]] documentation.
