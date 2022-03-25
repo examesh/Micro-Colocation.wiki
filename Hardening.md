@@ -2,14 +2,12 @@
 
 <br>
 
-## Linux Hardening: 5 Basic Rules
-
-
-Because your [green Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) and should be the **MINIMUM** to protect your system!
+Because your green [Micro Colocation](https://micro-colocation.com) is part of the wild Internet, your operating system and applications must be secured accordingly. The following steps use [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)) and should be the **MINIMUM** to protect your system!
 
 
 <br>
 
+## Linux Hardening: 5 Basic Rules
 
 **1. Choose a suitable Linux distribution:**
 
