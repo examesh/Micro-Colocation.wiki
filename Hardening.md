@@ -69,17 +69,19 @@ $ sudo systemctl restart ssh              # restart sshd
 **5.  Avoid unnecessary/unprotected (network) services:**
 
 ```txt
-$ systemctl list-unit-files --state=enabled   # list enabled services
-...
-$ ps axjf                                     # list current processes as tree (to check dependencies)
-...
 $ netstat -6 -lpntu                           # show listening IPv6 TCP/UDP services
 ... 
 $ netstat -4 -lpntu                           # show listening IPv4 TCP/UDP services
 ...
+
+# perhaps also helpful:
+$ systemctl list-unit-files --state=enabled   # list enabled services
+...
+$ ps axjf                                     # list current processes as tree (to check dependencies)
+...
 ```
 
-Taking dependencies into account, stop all unnecessary processes. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
+Taking dependencies into account, stop all unnecessary processes! The netstat commands should only list really needed services. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
 
 
 ```txt
