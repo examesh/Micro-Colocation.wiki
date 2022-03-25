@@ -2,7 +2,7 @@
 
 <br>
 
-The network of our [green Micro Colocation](https://micro-colocation.com) is based on the modern IPv6 technology. After booking, you will receive an IPv6 and other related addresses which you need to configure in your operating system. The following are the necessary steps for [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)).
+The network of our green [Micro Colocation](https://micro-colocation.com) is based on the modern IPv6 technology. After booking, you will receive an IPv6 and other related addresses which you need to configure in your operating system. The following are the necessary steps for [Debian](https://www.debian.org/) ([Raspberry Pi OS](https://www.raspberrypi.com/software/)).
 
 <br>
 
