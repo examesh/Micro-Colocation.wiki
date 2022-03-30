@@ -79,7 +79,7 @@ $ ps axjf                                     # list current processes as tree (
 ...
 ```
 
-Taking dependencies into account, stop all unnecessary processes! The netstat commands should only list really needed services. Security relevant parameters (see e.g. sshd above) should be activated for all remaining services. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp service:
+Taking dependencies into account, stop all unnecessary processes! The netstat commands should only list really needed services. Security relevant parameters (see e.g. sshd above) should be activated for all remaining. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd). For example, if you have a static IP configuration, you can disable a perhaps running dhcp daemon:
 
 
 ```txt
