@@ -1,4 +1,7 @@
-![https://micro-colocation.com](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Logo3.png)
+<a href="https://micro-colocation.com"><img src="https://github.com/examesh/Micro-Colocation/raw/main/data/Logo1.blue.png" width="30%" height="30%">
+
+
+**[Micro Colocation.com](https://micro-colocation.com) - Your green colocation for Raspberry, Jetson Nano and similar SBCs.**
 
 <br>
 
