@@ -14,7 +14,7 @@ Because your green [Micro Colocation](https://micro-colocation.com) is part of t
 
 **1. Choose a suitable Linux distribution:**
 
-It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI. So in most cases you can install the [*Lite* instead of the *Desktop/Full*](https://www.raspberrypi.com/software/operating-systems/) distribution variant.
+It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI that also launches dozens of services like the printer daemon cups. So in most cases you should install the [*Lite* instead of the *Desktop/Full*](https://www.raspberrypi.com/software/operating-systems/) distribution variant.
 
 
 ![Raspberry Pi OS Image Selection](https://raw.githubusercontent.com/examesh/Micro-Colocation/main/data/Installer1.png)
@@ -82,17 +82,18 @@ $ ps axjf                                     # list current processes as tree (
 ...
 ```
 
-Taking dependencies into account, stop all unnecessary processes. The netstat commands should only list really needed services. Local firewall ([iptables](https://en.wikipedia.org/wiki/Iptables)) rules and/or security relevant parameters must be activated for all remaining, see the sshd example above. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd) which is managed by the [systemctl](https://www.freedesktop.org/software/systemd/man/systemctl.html) command. For example, if you have a static IP configuration, you can disable a perhaps running dhcp daemon as follows:
-
+Taking dependencies into account, stop all unnecessary processes. The netstat commands should only list really needed services. Local firewall ([iptables](https://en.wikipedia.org/wiki/Iptables)) rules and/or security relevant parameters must be activated for all remaining, see the sshd example above. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd) which is managed by the [systemctl](https://www.freedesktop.org/software/systemd/man/systemctl.html) command. If you have a static IP configuration, you should always [[disable dhcpcd|IPv6]]. And you can disable a perhaps running avahi-daemon as follows:
 
 ```txt
-$ sudo systemctl stop dhcpcd             # stop service (dhcpcd is e.g. used by raspberry-pi-os)
-$ systemctl status dhcpcd
+$ sudo systemctl stop avahi-daemon             # stop service
+$ sudo systemctl stop avahi-daemon.socket      #   including its socket
+$ systemctl status avahi-daemon
 ...
-Active: inactive (dead)                  # service is stopped       
+Active: inactive (dead) ...                    # service is stopped       
 ...
-$ sudo systemctl disable dhcpcd          # disable service
-$ systemctl is-enabled dhcpcd            # service will not start after system reboot
+$ sudo systemctl disable avahi-daemon          # disable service
+$ sudo systemctl disable avahi-daemon.socket   #   including its socket
+$ systemctl is-enabled avahi-daemon            # service will not start after system reboot
 disabled
 ```
 
