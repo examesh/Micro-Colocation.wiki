@@ -82,7 +82,7 @@ $ ps axjf                                     # list current processes as tree (
 ...
 ```
 
-Taking dependencies into account, stop all unnecessary processes. The netstat commands should only list really needed services. Local firewall ([iptables](https://en.wikipedia.org/wiki/Iptables)) rules and/or security relevant parameters must be activated for all remaining, see the sshd example above. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd) which is managed by the [systemctl](https://www.freedesktop.org/software/systemd/man/systemctl.html) command. If you have a static IP configuration, you should always [[disable dhcpcd|IPv6]]. And you can disable a perhaps running avahi-daemon as follows:
+Taking dependencies into account, stop all unnecessary processes. The netstat commands should only list really needed services. Local firewall ([iptables](https://en.wikipedia.org/wiki/Iptables)) rules and/or security relevant parameters must be activated for all remaining, see the sshd example above. Most services will be started by [systemd](https://en.wikipedia.org/wiki/Systemd) which is managed by the [systemctl](https://www.freedesktop.org/software/systemd/man/systemctl.html) command. If you have a static IP configuration, you should always [[disable dhcpcd|IPv6#static-ipv6-configuration]]. And you can disable a perhaps running avahi-daemon as follows:
 
 ```txt
 $ sudo systemctl stop avahi-daemon             # stop service
