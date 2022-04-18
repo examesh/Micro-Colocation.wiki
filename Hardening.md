@@ -36,12 +36,13 @@ $ sudo reboot        # optional if necessary
 For example, a colocation system will not need wifi and bluetooth support. To deactivate it at Raspberry Pi 3 and 4:
 
 ```txt
-# disable wifi
-$ sudo echo "dtoverlay=disable-wifi" >> /boot/config.txt
-```
-```txt
-# disable bluetooth hardware
-$ sudo echo "dtoverlay=disable-bt" >> /boot/config.txt
+# disable wifi and bluetooth hardware
+$ sudo nano /boot/config.txt  # open editor and ...
+...
+# add these lines to the beginning of the file 
+dtoverlay=disable-wifi
+dtoverlay=disable-bt
+...
 
 # disable bluetooth service
 $ systemctl list-unit-files | grep bluetooth
