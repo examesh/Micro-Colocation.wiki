@@ -31,13 +31,22 @@ $ sudo reboot        # optional if necessary
 ```
 
 
-**3. Set strong passwords for all users, especially for root:**
+**3.  Disable unnecessary hardware features:**
+
+For example, a colocation system will not need wifi and bluetooth support. To deactivate it at Raspberry Pi 3 and 4:
 
 ```txt
-$ sudo passwd pi
-...
-$ sudo passwd root
-...
+# disable wifi
+$ sudo echo "dtoverlay=disable-wifi" >> /boot/config.txt
+```
+```txt
+# disable bluetooth hardware
+$ sudo echo "dtoverlay=disable-bt" >> /boot/config.txt
+
+# disable bluetooth service
+$ systemctl list-unit-files | grep bluetooth
+bluetooth.service  enabled  enabled        # bluetooth service is enabled
+$ sudo systemctl disable bluetooth         # disable service
 ```
 
 
@@ -65,6 +74,14 @@ $ sudo sshd -t && echo ok || echo error   # check config: should print "ok"
 $ sudo systemctl restart ssh              # restart sshd
 ```
 
+And if not already done, set strong passwords for all users, especially for root:
+
+```txt
+$ sudo passwd pi
+...
+$ sudo passwd root
+...
+```
 
 
 **5.  Avoid unnecessary/unprotected (network) services:**
