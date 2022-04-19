@@ -9,4 +9,5 @@
 
 - [Documentation](https://micro-colocation.com/docs/)
 - [[Linux IPv6 Static Configuration|IPv6]]
+- [[Linux Remote Access Configuration|Remote Access]]
 - [[Linux Hardening: 5 Basic Rules|Hardening]]
