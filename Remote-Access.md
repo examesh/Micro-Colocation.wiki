@@ -21,6 +21,7 @@ enable_uart=1
 
 Please make sure that the file does not contain a second line where _uart_ might be disabled.
 
+<br>
 
 ## nano Editor
 
@@ -48,6 +49,7 @@ $ sudo nano /home/pi/.profile
 
 Repeat the alias configuration for all users that will use the nano editor.
 
+<br>
 
 ## More Information
 
