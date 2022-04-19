@@ -11,8 +11,44 @@ The [Remote Access](https://micro-colocation.com/docs/what-is-remote-access-and-
 
 ## Enable Remote Access
 
-ToDo
+```txt
+$ sudo nano /boot/config.txt  # open editor and ...
+...
+# add this line to the beginning of file 
+enable_uart=1
+...
+```
 
-## Nano
+Please make sure that the file does not contain a second line where _uart_ might be disabled.
 
-ToDo
+
+## nano Editor
+
+Also **important** if your preferred editor is [nano](https://www.nano-editor.org/): The standard version [can cause problems](https://micro-colocation.com/docs/why-does-my-remote-access-login-seem-to-stop-working/) with Remote Access connections. Therefore we strongly recommend to install the tiny version additionally:
+
+```txt
+$ sudo apt install nano-tiny    # install stripped down version
+```
+
+And to set an alias to force nano-tiny for Remote Access connections:
+
+```txt
+# alias for root user
+$ sudo nano /root/.profile      # open editor and ...
+...
+# add this line to the end of file 
+env | egrep -q "^SSH_" || alias nano="nano-tiny"
+```
+
+```
+# alias for pi user
+$ sudo nano /home/pi/.profile
+...  # see above
+```
+
+Repeat the alias configuration for all users that will use the nano editor.
+
+
+## More Information
+
+Please read also [our documentation](https://micro-colocation.com/docs/what-is-remote-access-and-for-which-devices-is-the-option-available/) to become more familiar with the Remote Access option.
