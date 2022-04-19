@@ -43,6 +43,8 @@ $ sudo nano /boot/config.txt  # open editor and ...
 dtoverlay=disable-wifi
 dtoverlay=disable-bt
 ...
+# disable rfkill check on login
+$ sudo mv /etc/profile.d/wifi-check.sh /etc/profile.d/wifi-check.sh.disabled
 
 # disable bluetooth service
 $ systemctl list-unit-files | grep bluetooth
