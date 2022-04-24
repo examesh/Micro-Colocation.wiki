@@ -41,13 +41,13 @@ $ sudo nano /root/.profile      # open editor and ...
 env | egrep -q "^SSH_" || alias nano="nano-tiny"
 ```
 
+Repeat the alias configuration for all users that will use the nano editor, e.g. for user pi:
+
 ```
 # alias for pi user
 $ sudo nano /home/pi/.profile
 ...  # see above
 ```
-
-Repeat the alias configuration for all users that will use the nano editor.
 
 <br>
 
