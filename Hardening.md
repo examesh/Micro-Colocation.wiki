@@ -12,7 +12,7 @@ Because your green [Micro Colocation](https://micro-colocation.com) is part of t
 
 ## Linux Hardening: 5 Basic Rules
 
-**1. Choose a suitable Linux distribution:**
+#### 1. Choose a suitable Linux distribution:
 
 It should only contain the packages that are really needed, less is more! For example, a colocation server will rarely need an X11 GUI that also launches dozens of services like the printer daemon cups. So in most cases you should install the [*Lite* instead of the *Desktop/Full*](https://www.raspberrypi.com/software/operating-systems/) distribution variant.
 
